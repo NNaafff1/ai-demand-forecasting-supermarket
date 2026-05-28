@@ -1,0 +1,20 @@
+flowchart LR
+    POS[POS-система продаж] --> ETL[ETL/ELT Pipeline]
+    ERP[ERP/WMS остатки и поставки] --> ETL
+    PROMO[Промо-система] --> ETL
+    MDM[Справочники товаров и магазинов] --> ETL
+    ETL --> DL[Data Lake]
+    DL --> DWH[Data Warehouse]
+    DWH --> FS[Feature Store]
+    FS --> TRAIN[ML Training Pipeline]
+    TRAIN --> REG[Model Registry]
+    REG --> INF[Inference Service]
+    FS --> INF
+    INF --> REC[Order Recommendation Service]
+    REC --> API[Backend API]
+    API --> UI[Web UI менеджера]
+    UI --> FEEDBACK[Feedback / Manager Decisions]
+    FEEDBACK --> DWH
+    INF --> MON[Monitoring]
+    API --> MON
+    DWH --> MON
